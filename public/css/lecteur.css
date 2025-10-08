@@ -1,0 +1,293 @@
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f5f6fa;
+  color: #222;
+}
+
+.conteneur {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- BARRE LATÉRALE ---- */
+.barre-laterale {
+  background-color: #0e1a2b;
+  color: #fff;
+  width: 240px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+
+/* ---- LIENS DE NAVIGATION ---- */
+.barre-laterale a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px 0;
+  opacity: 0.8;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.barre-laterale a:hover {
+  opacity: 1;
+  font-size: 18px;
+  color: #60a5fa; /* bleu clair au survol */
+  font-weight: bold;
+}
+
+.barre-laterale a.actif {
+  opacity: 1;
+  font-size: 18px;
+  font-weight: bold;
+  color: #3b82f6; /* bleu principal */
+}
+
+
+/* ---- CONTENU PRINCIPAL ---- */
+.contenu {
+  flex: 1;
+  padding: 30px;
+}
+
+.en-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#bouton-ajouter {
+  background-color: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#bouton-ajouter:hover {
+  background-color: #1d4ed8;
+}
+
+#champ-recherche {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.recherche {
+  color: #1d4ed8;
+  background-color: #1d4fd83d;
+  font-weight: bold;
+}
+
+/* ---- TABLEAU ---- */
+.table-lecteurs {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-lecteurs th,
+.table-lecteurs td {
+  text-align: left;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+.table-lecteurs thead {
+  background-color: #e9eef8;
+}
+
+.table-lecteurs tr:nth-child(even) {
+  background-color: #f8f9fc;
+}
+
+.bouton-action {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: white;
+  font-size: 0.85rem;
+}
+
+.bouton-modifier {
+  background-color: #2563eb;
+}
+
+.bouton-supprimer {
+  background-color: #ef4444;
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+/* Tablettes et petits écrans */
+@media (max-width: 992px) {
+  .barre-laterale {
+    width: 200px;
+  }
+
+  .contenu {
+    padding: 20px;
+  }
+
+  #bouton-ajouter {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .table-lecteurs th,
+  .table-lecteurs td {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 768px) {
+  .conteneur {
+    flex-direction: column;
+  }
+
+  /* Cacher la barre latérale par défaut sur mobile */
+  .barre-laterale {
+    width: 100%;
+    position: relative;
+  }
+
+  .barre-laterale ul {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+
+  .barre-laterale li {
+    padding: 8px;
+    font-size: 0.9rem;
+  }
+
+  .en-tete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #champ-recherche {
+    font-size: 0.9rem;
+  }
+
+  /* Table transformée en cartes */
+  .table-lecteurs,
+  .table-lecteurs thead {
+    display: none;
+  }
+
+  #liste-lecteurs tr {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  #liste-lecteurs td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border: none;
+  }
+
+  #liste-lecteurs td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+
+  .bouton-action {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+
+
+/* --- POPUP GÉNÉRIQUE --- */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup-contenu {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.popup h3 {
+  margin-bottom: 10px;
+  color: #2563eb;
+}
+
+.popup input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.popup button {
+  background: #2563eb;
+  font-weight: bold;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+}
+
+
+
+#fermer-popup {
+  background-color: #ef4444 !important;
+}
+
+#maj-lecteur {
+  display: none;
+}

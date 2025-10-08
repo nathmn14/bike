@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/prêt.css" />
+    <title>Gestion des prêts</title>
+  </head>
+  <body>
+    <div class="conteneur">
+      <!-- Barre latérale -->
+      <aside class="barre-laterale">
+        <h2 class="logo">BI-KE</h2>
+        <a href="Gestion_Lecteurs.html">Gestion des lecteurs</a>
+        <a href="Gestion_Livres.html">Gestion des livres</a>
+        <a href="Gestion_Prêt.html" class="actif">Gestion des prêts</a>
+        <a href="Historique.html">Historique</a>
+      </aside>
+
+      <!-- Contenu principal -->
+      <main class="contenu">
+        <div class="en-tete">
+          <h1>Gestion des prêts</h1>
+          <button id="ajouter-prêt">+ Nouveau prêt</button>
+        </div>
+
+        <!-- Barre de recherche -->
+        <input
+          type="text"
+          id="barre-recherche"
+          placeholder="Rechercher un livre ou un lecteur..."
+        />
+
+        <!-- Tableau des lecteurs -->
+        <table class="table-prêts">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Lecteur</th>
+              <th>Livre</th>
+              <th>Date du prêt</th>
+              <th>Date de retour</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="liste-prêts"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- formulaire pour ajouter/modifier un prêt-->
+    <div id="popup" class="popup">
+      <div class="popup-contenu">
+        <h3 id="titre-popup">Ajouter un prêt</h3>
+        <form id="form-popup">
+          <label for="nom-lecteur">Lecteur</label>
+          <div class="autocomplete-container">
+            <input 
+              type="text" 
+              id="nom-lecteur" 
+              class="autocomplete-input"
+              placeholder="Commencez à taper le nom du lecteur..."
+              autocomplete="off"
+              required
+            />
+            <div id="lecteur-suggestions" class="autocomplete-suggestions"></div>
+            <button type="button" class="clear-selection" id="clear-lecteur">×</button>
+          </div>
+          <input type="hidden" id="lecteur-id" />
+
+          <label for="titre-livre">Livre</label>
+          <div class="autocomplete-container">
+            <input 
+              type="text" 
+              id="titre-livre" 
+              class="autocomplete-input"
+              placeholder="Commencez à taper le titre du livre..."
+              autocomplete="off"
+              required
+            />
+            <div id="livre-suggestions" class="autocomplete-suggestions"></div>
+            <button type="button" class="clear-selection" id="clear-livre">×</button>
+          </div>
+          <input type="hidden" id="livre-id" />
+
+          <label for="date-prêt">Date du prêt</label>
+          <input type="date" id="date-prêt" required />
+
+          <label for="date-retour">Date du retour (optionnel)</label>
+          <input type="date" id="date-retour" />
+
+          <label for="statut-emprunt">Statut</label>
+          <select id="statut-emprunt">
+            <option value="en cours">En cours</option>
+            <option value="remis">Remis</option>
+          </select>
+
+          <button type="submit" id="Enregistrer-prêt">Ajouter</button>
+          <button type="submit" id="maj-emprunt">Modifier</button>
+          <button type="button" id="fermer-ajout" class="fermer-popup">
+            Fermer
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="popup-mail" class="popup">
+      <div class="popup-contenu">
+        <h3>Envoyer un Email</h3>
+        <form id="form-popup-mail">
+          <label for="message">Ecrire le message :</label>
+          <textarea
+            id="email"
+            name="message"
+            placeholder="Ecrire un message..."
+          ></textarea>
+
+          <button type="submit" id="envoyer-mail">Envoyer</button>
+          <button type="button" id="fermer-mail" class="fermer-popup">
+            Fermer
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- fin du prêt , envoyer un mail, modifier la date de retour-->
+
+    <script src="./js/fetch-api.js"></script>
+    <script src="./js/prêts-ameliore.js"></script>
+  </body>
+</html>

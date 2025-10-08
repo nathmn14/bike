@@ -1,0 +1,173 @@
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background-color: #f5f6fa;
+  color: #222;
+}
+
+
+.conteneur {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---- BARRE LATÉRALE ---- */
+.barre-laterale {
+  background-color: #0e1a2b;
+  color: #fff;
+  width: 240px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+
+
+/* ---- LIENS DE NAVIGATION ---- */
+.barre-laterale a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px 0;
+  opacity: 0.8;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.barre-laterale a:hover {
+  opacity: 1;
+  font-size: 18px;
+  color: #60a5fa; /* bleu clair au survol */
+  font-weight: bold;
+}
+
+.barre-laterale a.actif {
+  opacity: 1;
+  font-size: 18px;
+  font-weight: bold;
+  color: #3b82f6; /* bleu principal */
+}
+
+/* ---- CONTENU PRINCIPAL ---- */
+.contenu {
+  flex: 1;
+  padding: 30px;
+}
+
+.en-tete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#barre-recherche {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.recherche {
+  color: #1d4ed8;
+  background-color: #1d4fd83d;
+  font-weight: bold;
+}
+
+
+
+.stat{
+    font-weight: bold;
+}
+
+.stat h2{
+    color: #1d4ed8;
+    margin: 10px auto;
+}
+
+/* ---- TABLEAU ---- */
+.table-livres {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 50px;
+}
+
+.table-livres th,
+.table-livres td {
+  text-align: center;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+.table-livres thead {
+  background-color: #e9eef8;
+}
+
+.table-livres tr:nth-child(even) {
+  background-color: #f8f9fc;
+}
+
+.statut-encours{
+  background-color: rgba(0, 128, 0, 0.2);
+  color: green;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.statut-retard{
+  background-color: rgba(255, 0, 0, 0.2);
+  color: red;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .conteneur {
+    flex-direction: column;
+  }
+
+  .barre-laterale {
+    width: 100%;
+  }
+
+  .barre-laterale a {
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  .contenu {
+    padding: 15px;
+  }
+
+  .table-livres {
+    font-size: 0.85rem;
+  }
+
+  .table-livres th,
+  .table-livres td {
+    padding: 8px;
+    white-space: normal;
+  }
+
+  .stat h2 {
+    font-size: 1.2rem;
+  }
+}

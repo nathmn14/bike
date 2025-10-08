@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/livre.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="conteneur">
+      <!-- Barre laterale -->
+      <aside class="barre-laterale">
+        <h2 class="logo">BI-KE</h2>
+        <a href="Gestion_Lecteurs.html" class="lien-nav"
+          >Gestion des lecteurs</a
+        >
+        <a href="Gestion_Livres.html" class="actif">Gestion des livres</a>
+        <a href="Gestion_Prêt.html" class="lien-nav">Gestion des prêts</a>
+        <a href="Historique.html" class="lien-nav">Historique</a>
+      </aside>
+
+      <!-- Contenu principal -->
+      <main class="contenu">
+        <div class="en-tete">
+          <h1>Gestion des livres</h1>
+          <button type="button" id="ajouter-livre">+ Ajouter un livres</button>
+        </div>
+
+        <!-- Barre de recherche-->
+        <input
+          type="text"
+          id="barre-recherche"
+          placeholder="Rechercher un livres..."
+        />
+
+        <!-- Tableau des livres -->
+
+        <table class="table-livres">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Titre</th>
+              <th>Auteur</th>
+              <th>Exemplaires</th>
+              <th>Catégorie</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody class="liste-livres"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <div class="popup" id="popup">
+      <div class="popup-contenu">
+        <h3 id="titre-popup"></h3>
+        <form id="formulaire-livre">
+          <label for="Titre">Titre</label>
+          <input
+            type="text"
+            name="Titre"
+            id="titre"
+            placeholder="Titre du livre..."
+            required
+          />
+
+          <label for="Auteur">Auteur</label>
+          <input
+            type="text"
+            name="Auteur"
+            id="auteur"
+            placeholder="Auteur du livre..."
+            required
+          />
+
+          <label for="">Nbr d'exemplaire</label>
+          <input
+            type="number"
+            name="exemplaire"
+            id="exemplaire"
+            placeholder="Nombre d'exemplaire..."
+            required
+          />
+
+          <label for="Catégorie">Catégorie</label>
+          <select name="Catégorie" id="categorie">
+            <option disabled selected>Choisir une catégorie</option>
+            <option value="">Categirie 1</option>
+            <option value="">Categirie 2</option>
+            <option value="">Categirie 3</option>
+            <option value="">Autre</option>
+          </select>
+          <br />
+          <label for="Statut">Statut</label>
+          <select name="Statut" id="statut" required>
+            <option disabled selected>Choisir le statut</option>
+            <option value="Disponible">Disponible</option>
+            <option value="Indisponible">Indisponible</option>
+          </select>
+          <button type="submit" id="Enregistrer-livre">Enregistrer</button>
+          <button type="button" id="fermer-popup">Fermer</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/fetch-api.js"></script>
+    <script src="./js/livres.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion des lecteurs</title>
+    <link rel="stylesheet" href="./css/lecteur.css" />
+  </head>
+  <body>
+    <div class="conteneur">
+      <!-- Barre latérale -->
+      <aside class="barre-laterale">
+        <h2 class="logo">BI-KE</h2>
+        <a href="Gestion_Lecteurs.html" class="actif">Gestion des lecteurs</a>
+        <a href="Gestion_Livres.html">Gestion des livres</a>
+        <a href="Gestion_Prêt.html">Gestion des prêts</a>
+        <a href="Historique.html">Historique</a>
+      </aside>
+
+      <!-- Contenu principal -->
+      <main class="contenu">
+        <div class="en-tete">
+          <h1>Gestion des lecteurs</h1>
+          <button id="bouton-ajouter">+ Nouveau lecteur</button>
+        </div>
+
+        <!-- Barre de recherche -->
+        <input
+          type="text"
+          id="champ-recherche"
+          placeholder="Rechercher un lecteur..."
+        />
+
+        <!-- Tableau des lecteurs -->
+        <table class="table-lecteurs">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="liste-lecteurs"></tbody>
+        </table>
+      </main>
+    </div>
+
+    <!-- Fenêtre pop-up pour ajout et modification-->
+    <div id="popup" class="popup">
+      <div class="popup-contenu">
+        <h3 id="titre-popup"></h3>
+        <form id="form-popup">
+          <label for="nom">Nom</label>
+          <input
+            type="text"
+            name="nom"
+            id="nom-lecteur"
+            placeholder="Nom du lecteur..."
+            required
+          />
+          <label for="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email-lecteur"
+            placeholder="Adresse mail du lecteur..."
+            required
+          />
+          <label for="tel">Telephone</label>
+          <input
+            type="text"
+            name="tel"
+            id="telephone-lecteur"
+            placeholder="Numero de telephone du lecteur..."
+            required
+          />
+          <label for="adresse">Adresse</label>
+          <input
+            type="text"
+            name="adresse"
+            id="adresse-lecteur"
+            placeholder="Adresse du lecteur..."
+            required
+          />
+          <button type="submit" id="Enregistrer-lecteur">Ajouter</button>
+          <button type="submit" id="maj-lecteur">Modifier</button>
+          <button type="button" id="fermer-popup">Fermer</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/fetch-api.js"></script>
+    <script src="./js/lecteurs.js"></script>
+  </body>
+</html>

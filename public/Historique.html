@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./css/historique.css" />
+    <title>Historique des prêts</title>
+  </head>
+  <body>
+    <div class="conteneur">
+      <!-- Barre laterale -->
+      <aside class="barre-laterale">
+        <h2 class="logo">BI-KE</h2>
+        <a href="Gestion_Lecteurs.html" class="lien-nav"
+          >Gestion des lecteurs</a
+        >
+        <a href="Gestion_Livres.html" class="lien-nav">Gestion des livres</a>
+        <a href="Gestion_Prêt.html" class="lien-nav">Gestion des prêts</a>
+        <a href="Historique.html" class="actif">Historique</a>
+      </aside>
+
+      <!-- Contenu principal -->
+      <main class="contenu">
+        <div class="en-tete">
+          <h1>Historique des prêts</h1>
+        </div>
+
+        <!-- Barre de recherche-->
+        <input
+          type="text"
+          id="barre-recherche"
+          placeholder="Rechercher un lecteur ou un livre..."
+        />
+
+        <!-- Tableau des livres -->
+        <div class="stat">
+          <h2>Octobre 2025</h2>
+          <p>Livres remis : 2</p>
+          <p>Retard : 1</p>
+        </div>
+        <table class="table-livres">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Lecteur</th>
+              <th>Livre</th>
+              <th>Durée du prêt</th>
+              <th>Date de remise</th>
+            </tr>
+          </thead>
+          <tbody class="liste-octobre"></tbody>
+        </table>
+
+        <h2>Septembre 2025</h2>
+        <div class="stat">
+          <p>Livres remis : 4</p>
+          <p>Retard : 1</p>
+        </div>
+        <table class="table-livres">
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Lecteur</th>
+              <th>Livre</th>
+              <th>Durée du prêt</th>
+              <th>Date de remise</th>
+            </tr>
+          </thead>
+          <tbody class="liste-septembre"></tbody>
+        </table>
+      </main>
+
+      <script src="./js/fetch-api.js"></script>
+      <script src="./js/historique.js"></script>
+    </div>
+  </body>
+</html>
